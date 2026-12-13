@@ -1,0 +1,453 @@
+/* Bespoke occasion card showcase inspired by hand-painted Indian wedding stationery. */
+.rs-occasions-section {
+  background-color: #1f3329;
+  background-image:
+    radial-gradient(ellipse at 12% 10%, rgba(176, 141, 87, 0.16), transparent 45%),
+    radial-gradient(ellipse at 88% 85%, rgba(176, 141, 87, 0.14), transparent 48%);
+  color: #f3e9da;
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 1.25rem;
+}
+
+.occ-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.occ-header {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto 3.25rem;
+}
+
+.occ-eyebrow {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #d7bc8e;
+  margin-bottom: 0.65rem;
+}
+
+.occ-heading {
+  font-family: var(--ff-blosta-script), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.2rem, 5.5vw, 3.1rem);
+  line-height: 1.15;
+  color: #f7efe2;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.occ-subtitle {
+  margin-top: 0.9rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(243, 233, 218, 0.82);
+}
+
+.occ-cal-all-wrap {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.occ-cal-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 188, 142, 0.55);
+  background: rgba(243, 233, 218, 0.08);
+  color: #f3e9da;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.occ-cal-all-btn:hover {
+  background: rgba(215, 188, 142, 0.2);
+  border-color: #e6cfa6;
+}
+
+.occ-day-block + .occ-day-block {
+  margin-top: 4rem;
+}
+
+.occ-day-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(215, 188, 142, 0.25);
+}
+
+.occ-day-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.occ-day-tag {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #d7bc8e;
+}
+
+.occ-day-title {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #f7efe2;
+}
+
+.occ-day-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 188, 142, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3e9da;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.occ-day-venue:hover {
+  background: rgba(215, 188, 142, 0.18);
+  border-color: #e6cfa6;
+}
+
+.occ-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+  justify-items: center;
+}
+
+.occ-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 23rem));
+  justify-content: center;
+}
+
+@media (max-width: 980px) {
+  .occ-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .occ-grid,
+  .occ-grid--two {
+    grid-template-columns: minmax(0, 23rem);
+    justify-content: center;
+  }
+}
+
+/* Individual stationery card with delicate scalloped lace side borders */
+.occ-card-wrap {
+  width: 100%;
+  max-width: 22.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.occ-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #f9f7f1;
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  /* Reserve space for scalloped lace trim on left & right */
+  margin-inline: 10px;
+  width: calc(100% - 20px);
+}
+
+.occ-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 52px -18px rgba(0, 0, 0, 0.68);
+}
+
+.occ-card__lace {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  pointer-events: none;
+  z-index: 4;
+  background-repeat: repeat-y;
+  background-size: 12px 20px;
+}
+
+.occ-card__lace--left {
+  left: -10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M12,0 L12,20 L6,20 C2.5,18.2 1,14.5 1,10 C1,5.5 2.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='5.5' cy='10' r='2' fill='%231f3329' fill-opacity='0.38'/%3E%3Ccircle cx='8.5' cy='4' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3Ccircle cx='8.5' cy='16' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3C/svg%3E");
+}
+
+.occ-card__lace--right {
+  right: -10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M0,0 L0,20 L6,20 C9.5,18.2 11,14.5 11,10 C11,5.5 9.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='6.5' cy='10' r='2' fill='%231f3329' fill-opacity='0.38'/%3E%3Ccircle cx='3.5' cy='4' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3Ccircle cx='3.5' cy='16' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3C/svg%3E");
+}
+
+.occ-card__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(247, 242, 232, 0.65);
+}
+
+.occ-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.occ-card:hover .occ-card__img {
+  transform: scale(1.025);
+}
+
+/* Soft readability scrim only in the upper sky/panel zone */
+.occ-card__overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 1.05rem 1.15rem 2.2rem;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.occ-card--light .occ-card__overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(252, 248, 242, 0.88) 0%,
+    rgba(252, 248, 242, 0.68) 58%,
+    rgba(252, 248, 242, 0) 100%
+  );
+  color: #2c2420;
+}
+
+.occ-card--dark .occ-card__overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 18, 36, 0.84) 0%,
+    rgba(11, 18, 36, 0.56) 62%,
+    rgba(11, 18, 36, 0) 100%
+  );
+  color: #fbf5e9;
+}
+
+.occ-card--plum .occ-card__overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(36, 12, 34, 0.88) 0%,
+    rgba(36, 12, 34, 0.58) 62%,
+    rgba(36, 12, 34, 0) 100%
+  );
+  color: #fbf5e9;
+}
+
+.occ-card__kicker {
+  font-family: var(--ff-blosta-script), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.4vw, 1.38rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.occ-card--light .occ-card__kicker {
+  color: #8b223e;
+}
+
+.occ-card--dark .occ-card__kicker,
+.occ-card--plum .occ-card__kicker {
+  color: #edd091;
+}
+
+.occ-card__title {
+  margin-top: 0.15rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.occ-card__date {
+  margin-top: 0.22rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.occ-card__time {
+  margin-top: 0.2rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.occ-card__venue {
+  margin-top: 0.1rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.7rem;
+  opacity: 0.88;
+}
+
+/* Caption below each card matching reference showcase */
+.occ-card__caption {
+  margin-top: 0.95rem;
+  text-align: center;
+}
+
+.occ-card__caption-script {
+  font-family: var(--ff-blosta-script), Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #f3e9da;
+}
+
+.occ-card__caption-sub {
+  margin-top: 0.2rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #d7bc8e;
+}
+
+/* Lightbox modal for inspecting occasion artwork up close */
+.occ-modal-back {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(18, 22, 19, 0.82);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.occ-modal-back.in {
+  opacity: 1;
+}
+
+.occ-modal {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  background: #f9f7f1;
+  color: #2c2420;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.5);
+  font-family: var(--ff-cormorant), Georgia, serif;
+}
+
+.occ-modal__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 10;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(24, 20, 18, 0.68);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.occ-modal__art {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+}
+
+.occ-modal__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.occ-modal__footer {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  background: #f9f7f1;
+  border-top: 1px solid rgba(44, 36, 32, 0.1);
+}
+
+.occ-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #b8a283;
+  color: #2c2420;
+  background: transparent;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.occ-modal__btn:hover {
+  background: #2c2420;
+  border-color: #2c2420;
+  color: #f9f7f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occ-card,
+  .occ-card__img,
+  .occ-modal-back {
+    transition: none;
+  }
+}

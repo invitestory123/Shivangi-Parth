@@ -1,0 +1,220 @@
+/* Renders the multi-day Udaipur wedding occasions gallery and wires multi-event calendar support. */
+(() => {
+  const esc = (str = '') =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const PIN_SVG =
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+  const CAL_SVG =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+
+  function getAllCalendarEvents(cfg) {
+    const occ = cfg?.occasions;
+    if (!occ?.days?.length) return [];
+    const list = [];
+    occ.days.forEach((day) => {
+      day.events.forEach((ev) => {
+        list.push({
+          title: `Shivangi & Parth — ${ev.title}`,
+          start: ev.startIso,
+          end: ev.endIso,
+          location: ev.venue || day.venue,
+          details: `${ev.title} (${ev.time}) at ${ev.venue || day.venue}. Celebrating Shivangi & Parth.`
+        });
+      });
+    });
+    return list;
+  }
+
+  function openLightbox(ev, day, cfg) {
+    const prevFocus = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const back = document.createElement('div');
+    back.className = 'occ-modal-back';
+    back.innerHTML = `
+      <div class="occ-modal" role="dialog" aria-modal="true" aria-label="${esc(ev.title)}">
+        <button type="button" class="occ-modal__close" aria-label="Close">&times;</button>
+        <div class="occ-modal__art occ-card--${esc(ev.theme)}">
+          <img src="${esc(ev.image)}" alt="${esc(ev.title)} celebration illustration" />
+          <div class="occ-card__overlay">
+            <p class="occ-card__kicker">${esc(ev.kicker)}</p>
+            <p class="occ-card__title">${esc(ev.title)}</p>
+            <p class="occ-card__date">${esc(ev.date)}</p>
+            <p class="occ-card__time">${esc(ev.time)}</p>
+            <p class="occ-card__venue">${esc(ev.venue)}</p>
+          </div>
+        </div>
+        <div class="occ-modal__footer">
+          <button type="button" class="occ-modal__btn" data-occ-add-cal>${CAL_SVG}<span style="margin-left:.45rem">Add to Calendar</span></button>
+          <a class="occ-modal__btn" href="${esc(day.mapHref)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span style="margin-left:.45rem">View Venue</span></a>
+        </div>
+      </div>
+    `;
+    document.body.append(back);
+    requestAnimationFrame(() => back.classList.add('in'));
+
+    const close = () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      back.classList.remove('in');
+      setTimeout(() => back.remove(), 220);
+      if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', onKey);
+
+    back.addEventListener('click', (e) => {
+      if (e.target === back || e.target.closest('.occ-modal__close')) {
+        close();
+        return;
+      }
+      if (e.target.closest('[data-occ-add-cal]') && window.WedCalendar) {
+        const single = [{
+          title: `Shivangi & Parth — ${ev.title}`,
+          start: ev.startIso,
+          end: ev.endIso,
+          location: ev.venue,
+          details: `${ev.title} (${ev.time}) at ${ev.venue}.`
+        }];
+        close();
+        window.WedCalendar.open(single, {
+          heading: `${ev.title} · ${ev.date}`,
+          note: `${ev.time} · ${ev.venue}`
+        });
+      }
+    });
+  }
+
+  function renderCard(ev) {
+    const toneClass = ev.tone || 'light';
+    return `
+      <div class="occ-card-wrap">
+        <article class="occ-card occ-card--${esc(toneClass)}" tabindex="0" role="button" aria-label="${esc(ev.title)} — ${esc(ev.date)}, ${esc(ev.time)} at ${esc(ev.venue)}" data-occ-id="${esc(ev.id)}">
+          <span class="occ-card__lace occ-card__lace--left" aria-hidden="true"></span>
+          <span class="occ-card__lace occ-card__lace--right" aria-hidden="true"></span>
+          <div class="occ-card__media">
+            <img class="occ-card__img" src="${esc(ev.image)}" alt="${esc(ev.title)} illustration" loading="lazy" />
+            <div class="occ-card__overlay">
+              <p class="occ-card__kicker">${esc(ev.kicker)}</p>
+              <h4 class="occ-card__title">${esc(ev.title)}</h4>
+              <p class="occ-card__date">${esc(ev.date)}</p>
+              <p class="occ-card__time">${esc(ev.time)}</p>
+              <p class="occ-card__venue">${esc(ev.venue)}</p>
+            </div>
+          </div>
+        </article>
+        <div class="occ-card__caption">
+          <p class="occ-card__caption-script">${esc(ev.kicker)}</p>
+          <p class="occ-card__caption-sub">${esc(ev.title)} · ${esc(ev.time)}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function upgradeSaveDateCalendar(cfg) {
+    const oldBtn = document.querySelector('#addCalBtn');
+    if (!oldBtn || oldBtn.dataset.occCalBound) return;
+    const events = getAllCalendarEvents(cfg);
+    if (!events.length || !window.WedCalendar) return;
+
+    const newBtn = oldBtn.cloneNode(true);
+    newBtn.dataset.occCalBound = '1';
+    oldBtn.replaceWith(newBtn);
+    window.WedCalendar.attach(newBtn, () => events, {
+      heading: 'Shivangi & Parth — Celebrations',
+      note: '18–19 January 2027 · Udaipur'
+    });
+  }
+
+  function mount() {
+    const cfg = window.ROSERAIE_CONFIG;
+    const occ = cfg?.occasions;
+    if (!occ?.days?.length) return;
+
+    upgradeSaveDateCalendar(cfg);
+
+    const timeEl = document.querySelector('.rs-time');
+    const section = timeEl?.closest('section');
+    if (!section || section.dataset.occMounted === '1') return;
+
+    section.dataset.occMounted = '1';
+    section.className = 'rs-occasions-section v3-section v3-entered';
+
+    const lookup = new Map();
+    const daysHtml = occ.days
+      .map((day) => {
+        day.events.forEach((ev) => lookup.set(ev.id, { ev, day }));
+        const gridClass = day.events.length === 2 ? 'occ-grid occ-grid--two' : 'occ-grid';
+        return `
+          <div class="occ-day-block">
+            <div class="occ-day-bar">
+              <div class="occ-day-meta">
+                <span class="occ-day-tag">${esc(day.dayName)}</span>
+                <h3 class="occ-day-title">${esc(day.dateLabel)}</h3>
+              </div>
+              <a class="occ-day-venue" href="${esc(day.mapHref)}" target="_blank" rel="noopener noreferrer">
+                ${PIN_SVG}
+                <span>${esc(day.venue)}</span>
+              </a>
+            </div>
+            <div class="${gridClass}">
+              ${day.events.map(renderCard).join('')}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    section.innerHTML = `
+      <div class="occ-shell">
+        <header class="occ-header">
+          <p class="occ-eyebrow">${esc(occ.eyebrow)}</p>
+          <h2 class="occ-heading">${esc(occ.heading)}</h2>
+          <p class="occ-subtitle">${esc(occ.subtitle)}</p>
+          <div class="occ-cal-all-wrap">
+            <button type="button" class="occ-cal-all-btn" id="occAddAllCalBtn">
+              ${CAL_SVG}
+              <span>Add All Occasions to Calendar</span>
+            </button>
+          </div>
+        </header>
+        ${daysHtml}
+      </div>
+    `;
+
+    const allBtn = section.querySelector('#occAddAllCalBtn');
+    if (allBtn && window.WedCalendar) {
+      window.WedCalendar.attach(allBtn, () => getAllCalendarEvents(cfg), {
+        heading: 'Shivangi & Parth — Celebrations',
+        note: '18–19 January 2027 · Udaipur'
+      });
+    }
+
+    section.querySelectorAll('.occ-card').forEach((card) => {
+      const open = () => {
+        const match = lookup.get(card.dataset.occId);
+        if (match) openLightbox(match.ev, match.day, cfg);
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  mount();
+  const root = document.querySelector('#app');
+  if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
+})();
