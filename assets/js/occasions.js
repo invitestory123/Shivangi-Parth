@@ -1,4 +1,4 @@
-/* Renders the multi-day Udaipur wedding occasions gallery and wires multi-event calendar support. */
+/* Renders family invitation details, removes stock collage, and renders multi-day celebrations gallery. */
 (() => {
   const esc = (str = '') =>
     String(str)
@@ -20,15 +20,66 @@
     occ.days.forEach((day) => {
       day.events.forEach((ev) => {
         list.push({
-          title: `Shivangi & Parth — ${ev.title}`,
+          title: `Parth & Shivangi — ${ev.title}`,
           start: ev.startIso,
           end: ev.endIso,
           location: ev.venue || day.venue,
-          details: `${ev.title} (${ev.time}) at ${ev.venue || day.venue}. Celebrating Shivangi & Parth.`
+          details: `${ev.title} (${ev.time}) at ${ev.venue || day.venue}. Celebrating Parth & Shivangi.`
         });
       });
     });
     return list;
+  }
+
+  function removeStockCollage() {
+    const collageImg = document.querySelector('img[src*="collage-"]');
+    const collageSec = collageImg?.closest('section');
+    if (collageSec) collageSec.remove();
+  }
+
+  function enhanceInvitationSection(cfg) {
+    const invSec = document.querySelector('.rs-monogram')?.closest('section');
+    if (!invSec || invSec.dataset.invEnhanced === '1') return;
+    invSec.dataset.invEnhanced = '1';
+
+    const inv = cfg?.invitation || {};
+    const monoParts = String(cfg?.monogram || 'P & S').split('&');
+    const firstInitial = esc((monoParts[0] || 'P').trim());
+    const secondInitial = esc((monoParts[1] || 'S').trim());
+
+    const groomDetails = (inv.groomDetails || [])
+      .map((line) => `<p class="inv-lineage">${esc(line)}</p>`)
+      .join('');
+    const brideDetails = (inv.brideDetails || [])
+      .map((line) => `<p class="inv-lineage">${esc(line)}</p>`)
+      .join('');
+
+    invSec.className = 'inv-section bg-white px-6 py-20 text-center sm:px-8 v3-section v3-entered';
+    invSec.innerHTML = `
+      <div class="inv-card mx-auto max-w-md text-center">
+        ${inv.mantra ? `<p class="inv-mantra">${esc(inv.mantra)}</p>` : ''}
+        ${inv.shloka ? `<p class="inv-shloka">${esc(inv.shloka).replace(/\n/g, '<br />')}</p>` : ''}
+        <div class="inv-divider" aria-hidden="true"></div>
+        <div class="rs-monogram font-cormorant text-[2.8rem] tracking-widest text-[#876d49]" aria-hidden="true">
+          <span>${firstInitial}</span><span class="rs-amp mx-1 text-[#b08d57] italic">&amp;</span><span>${secondInitial}</span>
+        </div>
+        ${inv.blessings ? `<p class="inv-blessings">${esc(inv.blessings)}</p>` : ''}
+        <p class="inv-intro">${esc(inv.message || '').replace(/\n/g, '<br />')}</p>
+        <div class="inv-couple-block">
+          <div class="inv-person">
+            <h3 class="inv-name font-blosta-script">${esc(cfg?.names?.groom || 'Parth')}</h3>
+            ${groomDetails}
+          </div>
+          <p class="inv-with">with</p>
+          <div class="inv-person">
+            <h3 class="inv-name font-blosta-script">${esc(cfg?.names?.bride || 'Shivangi')}</h3>
+            ${brideDetails}
+          </div>
+        </div>
+        <p class="inv-dates">${esc(cfg?.date?.full || '18–21 January 2027')}</p>
+        ${inv.regards ? `<p class="inv-regards">${esc(inv.regards)}</p>` : ''}
+      </div>
+    `;
   }
 
   function openLightbox(ev, day, cfg) {
@@ -43,12 +94,18 @@
         <button type="button" class="occ-modal__close" aria-label="Close">&times;</button>
         <div class="occ-modal__art occ-card--${esc(ev.theme)}">
           <img src="${esc(ev.image)}" alt="${esc(ev.title)} celebration illustration" />
+          ${
+            ev.video
+              ? `<video class="occ-card__video" src="${esc(ev.video)}" poster="${esc(ev.image)}" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>`
+              : ''
+          }
           <div class="occ-card__overlay">
             <p class="occ-card__kicker">${esc(ev.kicker)}</p>
             <p class="occ-card__title">${esc(ev.title)}</p>
             <p class="occ-card__date">${esc(ev.date)}</p>
             <p class="occ-card__time">${esc(ev.time)}</p>
             <p class="occ-card__venue">${esc(ev.venue)}</p>
+            ${ev.note ? `<p class="occ-card__note">${esc(ev.note)}</p>` : ''}
           </div>
         </div>
         <div class="occ-modal__footer">
@@ -79,7 +136,7 @@
       }
       if (e.target.closest('[data-occ-add-cal]') && window.WedCalendar) {
         const single = [{
-          title: `Shivangi & Parth — ${ev.title}`,
+          title: `Parth & Shivangi — ${ev.title}`,
           start: ev.startIso,
           end: ev.endIso,
           location: ev.venue,
@@ -103,6 +160,11 @@
           <span class="occ-card__lace occ-card__lace--right" aria-hidden="true"></span>
           <div class="occ-card__media">
             <img class="occ-card__img" src="${esc(ev.image)}" alt="${esc(ev.title)} illustration" loading="lazy" />
+            ${
+              ev.video
+                ? `<video class="occ-card__video" data-src="${esc(ev.video)}" poster="${esc(ev.image)}" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>`
+                : ''
+            }
             <div class="occ-card__overlay">
               <p class="occ-card__kicker">${esc(ev.kicker)}</p>
               <h4 class="occ-card__title">${esc(ev.title)}</h4>
@@ -115,6 +177,7 @@
         <div class="occ-card__caption">
           <p class="occ-card__caption-script">${esc(ev.kicker)}</p>
           <p class="occ-card__caption-sub">${esc(ev.title)} · ${esc(ev.time)}</p>
+          ${ev.note ? `<p class="occ-card__caption-note">${esc(ev.note)}</p>` : ''}
         </div>
       </div>
     `;
@@ -130,17 +193,21 @@
     newBtn.dataset.occCalBound = '1';
     oldBtn.replaceWith(newBtn);
     window.WedCalendar.attach(newBtn, () => events, {
-      heading: 'Shivangi & Parth — Celebrations',
-      note: '18–19 January 2027 · Udaipur'
+      heading: 'Parth & Shivangi — Celebrations',
+      note: '18–21 January 2027 · Udaipur & Ahmedabad'
     });
   }
 
   function mount() {
     const cfg = window.ROSERAIE_CONFIG;
-    const occ = cfg?.occasions;
-    if (!occ?.days?.length) return;
+    if (!cfg) return;
 
+    removeStockCollage();
+    enhanceInvitationSection(cfg);
     upgradeSaveDateCalendar(cfg);
+
+    const occ = cfg.occasions;
+    if (!occ?.days?.length) return;
 
     const timeEl = document.querySelector('.rs-time');
     const section = timeEl?.closest('section');
@@ -153,7 +220,12 @@
     const daysHtml = occ.days
       .map((day) => {
         day.events.forEach((ev) => lookup.set(ev.id, { ev, day }));
-        const gridClass = day.events.length === 2 ? 'occ-grid occ-grid--two' : 'occ-grid';
+        const gridClass =
+          day.events.length === 1
+            ? 'occ-grid occ-grid--one'
+            : day.events.length === 2
+              ? 'occ-grid occ-grid--two'
+              : 'occ-grid';
         return `
           <div class="occ-day-block">
             <div class="occ-day-bar">
@@ -194,8 +266,8 @@
     const allBtn = section.querySelector('#occAddAllCalBtn');
     if (allBtn && window.WedCalendar) {
       window.WedCalendar.attach(allBtn, () => getAllCalendarEvents(cfg), {
-        heading: 'Shivangi & Parth — Celebrations',
-        note: '18–19 January 2027 · Udaipur'
+        heading: 'Parth & Shivangi — Celebrations',
+        note: '18–21 January 2027 · Udaipur & Ahmedabad'
       });
     }
 
@@ -212,6 +284,29 @@
         }
       });
     });
+
+    /* Stream and auto-play visible occasion videos seamlessly (like wedvo event-videos.js) */
+    const videos = Array.from(section.querySelectorAll('.occ-card__video[data-src]'));
+    if (videos.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) {
+              if (!target.getAttribute('src')) {
+                target.setAttribute('src', target.dataset.src);
+                target.load();
+              }
+              target.muted = true;
+              target.play().catch(() => {});
+            } else if (!target.paused) {
+              target.pause();
+            }
+          });
+        },
+        { rootMargin: '250px 0px', threshold: 0.05 }
+      );
+      videos.forEach((v) => io.observe(v));
+    }
   }
 
   mount();

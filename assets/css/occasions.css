@@ -1,10 +1,11 @@
 /* Bespoke occasion card showcase inspired by hand-painted Indian wedding stationery. */
 .rs-occasions-section {
-  background-color: #1f3329;
+  background-color: #0b5a3c;
   background-image:
-    radial-gradient(ellipse at 12% 10%, rgba(176, 141, 87, 0.16), transparent 45%),
-    radial-gradient(ellipse at 88% 85%, rgba(176, 141, 87, 0.14), transparent 48%);
-  color: #f3e9da;
+    radial-gradient(ellipse at 14% 12%, rgba(42, 178, 114, 0.34), transparent 52%),
+    radial-gradient(ellipse at 86% 84%, rgba(215, 188, 142, 0.2), transparent 50%),
+    linear-gradient(165deg, #0e6b47 0%, #094f34 52%, #0c5e3e 100%);
+  color: #f7efe2;
   position: relative;
   overflow: hidden;
   padding: 5.5rem 1.25rem;
@@ -151,6 +152,144 @@
   justify-content: center;
 }
 
+.occ-grid--one {
+  grid-template-columns: minmax(0, 23rem);
+  justify-content: center;
+}
+
+/* Enhanced 1st Invitation page with Ganesh invocation & lineage details */
+.inv-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #f9f7f1;
+}
+
+.inv-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -7rem;
+  top: 1rem;
+  width: 19rem;
+  height: 24rem;
+  background: url(../images/pomegranate-branch-v4.webp) center/contain no-repeat;
+  opacity: 0.16;
+  rotate: -12deg;
+  pointer-events: none;
+}
+
+.inv-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.inv-mantra {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #7c2338;
+}
+
+.inv-shloka {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(44, 36, 32, 0.78);
+}
+
+.inv-divider {
+  width: 3.5rem;
+  height: 1px;
+  background: rgba(176, 141, 87, 0.45);
+  margin: 0.2rem auto;
+}
+
+.inv-blessings {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  color: #876d49;
+  font-style: italic;
+}
+
+.inv-intro {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: rgba(44, 36, 32, 0.8);
+}
+
+.inv-couple-block {
+  margin: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.inv-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+.inv-name {
+  font-size: clamp(2rem, 6vw, 2.55rem);
+  line-height: 1.15;
+  color: #2c2420;
+}
+
+.inv-lineage {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: rgba(44, 36, 32, 0.76);
+}
+
+.inv-with {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #876d49;
+}
+
+.inv-dates {
+  margin-top: 0.4rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(44, 36, 32, 0.7);
+}
+
+.inv-regards {
+  margin-top: 0.15rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #876d49;
+}
+
+.occ-card__note {
+  margin-top: 0.18rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.68rem;
+  font-style: italic;
+  opacity: 0.88;
+}
+
+.occ-card__caption-note {
+  margin-top: 0.3rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: rgba(243, 233, 218, 0.85);
+}
+
 @media (max-width: 980px) {
   .occ-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -205,12 +344,12 @@
 
 .occ-card__lace--left {
   left: -10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M12,0 L12,20 L6,20 C2.5,18.2 1,14.5 1,10 C1,5.5 2.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='5.5' cy='10' r='2' fill='%231f3329' fill-opacity='0.38'/%3E%3Ccircle cx='8.5' cy='4' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3Ccircle cx='8.5' cy='16' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M12,0 L12,20 L6,20 C2.5,18.2 1,14.5 1,10 C1,5.5 2.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='5.5' cy='10' r='2' fill='%23094f34' fill-opacity='0.42'/%3E%3Ccircle cx='8.5' cy='4' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3Ccircle cx='8.5' cy='16' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3C/svg%3E");
 }
 
 .occ-card__lace--right {
   right: -10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M0,0 L0,20 L6,20 C9.5,18.2 11,14.5 11,10 C11,5.5 9.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='6.5' cy='10' r='2' fill='%231f3329' fill-opacity='0.38'/%3E%3Ccircle cx='3.5' cy='4' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3Ccircle cx='3.5' cy='16' r='1' fill='%231f3329' fill-opacity='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M0,0 L0,20 L6,20 C9.5,18.2 11,14.5 11,10 C11,5.5 9.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='6.5' cy='10' r='2' fill='%23094f34' fill-opacity='0.42'/%3E%3Ccircle cx='3.5' cy='4' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3Ccircle cx='3.5' cy='16' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3C/svg%3E");
 }
 
 .occ-card__media {
@@ -221,7 +360,10 @@
   border: 1px solid rgba(247, 242, 232, 0.65);
 }
 
-.occ-card__img {
+.occ-card__img,
+.occ-card__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -229,7 +371,12 @@
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.occ-card:hover .occ-card__img {
+.occ-card__video {
+  z-index: 1;
+}
+
+.occ-card:hover .occ-card__img,
+.occ-card:hover .occ-card__video {
   transform: scale(1.025);
 }
 
@@ -404,7 +551,10 @@
   overflow: hidden;
 }
 
-.occ-modal__art img {
+.occ-modal__art img,
+.occ-modal__art video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

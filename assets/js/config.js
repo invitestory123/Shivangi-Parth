@@ -1,33 +1,45 @@
 window.ROSERAIE_CONFIG = {
   "meta": {
-    "title": "Shivangi & Parth — Wedding Celebration · 18–19 January 2027",
-    "description": "You are warmly invited to the Wedding Celebrations of Shivangi & Parth · 18–19 January 2027 in Udaipur."
+    "title": "Parth & Shivangi — Wedding Celebration · 18–21 January 2027",
+    "description": "With the blessings of Lord Ganesha and Shri Sathya Sai Baba, you are warmly invited to the Wedding Celebrations of Parth & Shivangi · 18–21 January 2027."
   },
   "names": {
-    "groom": "Shivangi",
-    "bride": "Parth"
+    "groom": "Parth",
+    "bride": "Shivangi"
   },
-  "couple": "Shivangi & Parth",
-  "monogram": "S & P",
+  "couple": "Parth & Shivangi",
+  "monogram": "P & S",
   "date": {
-    "full": "18–19 January 2027"
+    "full": "18–21 January 2027"
   },
   "hero": {
     "eyebrow": "Wedding Celebration Invitation"
   },
   "invitation": {
-    "message": "With great joy and blessings,\nwe warmly invite you to join us in Udaipur\nfor the Wedding Celebrations of"
+    "mantra": "॥ ॐ श्री गणेशाय नमः ॥",
+    "shloka": "विघ्न हरण मंगल करण, श्री गणपति महाराज ।\nप्रथम निमंत्रण आपको, सिद्ध करो सब काज ॥",
+    "blessings": "With the blessings of Lord Ganesha & Shri Sathya Sai Baba",
+    "message": "With the blessings of our elders,\nwe cordially invite you to join us on the joyous occasion\nof the wedding celebration of",
+    "groomDetails": [
+      "Grandson of Lt. Smt. Sulochanadevi & Lt. Shri Attarchand Rangras",
+      "S/o Smt. Anju & Shri Vikas Rangras"
+    ],
+    "brideDetails": [
+      "Granddaughter of Smt. Sudha Mehra & Late Shri MK Mehra",
+      "D/o Smt. Jyoti & Shri Rajat Mehra"
+    ],
+    "regards": "With Warm Regards · Rangras Family"
   },
   "timeline": {
     "heading": "The Celebrations",
     "steps": [
       {
         "time": "18 Jan · 12:00 PM",
-        "label": "Haldi · Hotel Lakend, Udaipur"
+        "label": "Pithi & Petals · Hotel Lakend, Udaipur"
       },
       {
-        "time": "18 Jan · 6:30 PM",
-        "label": "Ring Ceremony · Hotel Lakend, Udaipur"
+        "time": "18 Jan · 6:00 PM",
+        "label": "Engagement · Hotel Lakend, Udaipur"
       },
       {
         "time": "18 Jan · 7:30 PM",
@@ -35,18 +47,26 @@ window.ROSERAIE_CONFIG = {
       },
       {
         "time": "19 Jan · 1:00 PM",
-        "label": "Sajan Goth · Hotel Ram Pratap Palace"
+        "label": "Sajan Goth · Hotel Lakend, Udaipur"
       },
       {
         "time": "19 Jan · 7:00 PM",
-        "label": "Baraat · Hotel Ram Pratap Palace"
+        "label": "Barat Prasthan & Dinner · Hotel Ram Pratap Palace"
+      },
+      {
+        "time": "19 Jan · 1:30 AM",
+        "label": "The Sacred Promise · Hotel Lakend, Udaipur"
+      },
+      {
+        "time": "21 Jan · 7:30 PM",
+        "label": "Reception · Gwalia Blooms SBR, Ahmedabad"
       }
     ]
   },
   "occasions": {
-    "eyebrow": "18–19 January 2027 · Udaipur",
+    "eyebrow": "18–21 January 2027 · Udaipur & Ahmedabad",
     "heading": "The Celebrations",
-    "subtitle": "Two days of sunlit rituals, sparkling evenings, and royal Udaipur festivities.",
+    "subtitle": "From sunlit Pithi & Petals and lakeside vows in Udaipur to our evening Reception in Ahmedabad.",
     "days": [
       {
         "id": "day-1",
@@ -56,29 +76,31 @@ window.ROSERAIE_CONFIG = {
         "mapHref": "https://share.google/tVI8uQLBL9v3kXwV8",
         "events": [
           {
-            "id": "haldi",
+            "id": "pithi-petals",
             "tone": "light",
             "theme": "light",
             "kicker": "Sunkissed & Sacred",
-            "title": "Haldi",
-            "date": "18th January 2027",
-            "time": "12:00 PM Onwards",
+            "title": "Pithi & Petals",
+            "date": "18th January · Monday 2027",
+            "time": "12:00 PM · followed by Lunch",
             "venue": "Hotel Lakend, Udaipur",
             "image": "./assets/images/occasion-haldi.webp",
+            "video": "./assets/video/occasion-haldi.mp4",
             "startIso": "2027-01-18T12:00:00+05:30",
             "endIso": "2027-01-18T16:00:00+05:30"
           },
           {
-            "id": "ring-ceremony",
+            "id": "engagement",
             "tone": "dark",
             "theme": "dark",
             "kicker": "Forever Begins",
-            "title": "Ring Ceremony",
-            "date": "18th January 2027",
-            "time": "6:30 PM",
+            "title": "Engagement",
+            "date": "18th January · Monday 2027",
+            "time": "6:00 PM",
             "venue": "Hotel Lakend, Udaipur",
             "image": "./assets/images/occasion-ring.webp",
-            "startIso": "2027-01-18T18:30:00+05:30",
+            "video": "./assets/video/occasion-ring.mp4",
+            "startIso": "2027-01-18T18:00:00+05:30",
             "endIso": "2027-01-18T19:30:00+05:30"
           },
           {
@@ -87,10 +109,11 @@ window.ROSERAIE_CONFIG = {
             "theme": "plum",
             "kicker": "Cheers & Dance",
             "title": "Glitter & Grooves",
-            "date": "18th January 2027",
-            "time": "7:30 PM",
+            "date": "18th January · Monday 2027",
+            "time": "7:30 PM · followed by Dinner",
             "venue": "Hotel Lakend, Udaipur",
             "image": "./assets/images/occasion-glitter.webp",
+            "video": "./assets/video/occasion-glitter.mp4",
             "startIso": "2027-01-18T19:30:00+05:30",
             "endIso": "2027-01-18T23:30:00+05:30"
           }
@@ -100,8 +123,8 @@ window.ROSERAIE_CONFIG = {
         "id": "day-2",
         "dayName": "Day Two · Tuesday",
         "dateLabel": "19th January 2027",
-        "venue": "Hotel Ram Pratap Palace",
-        "mapHref": "https://www.google.com/maps/search/?api=1&query=Hotel%20Ram%20Pratap%20Palace%2C%20Udaipur%2C%20Rajasthan",
+        "venue": "Hotel Lakend & Hotel Ram Pratap Palace",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Hotel%20Ram%20Pratap%20Palace%2C%20Fatehsagar%20Lake%2C%20Udaipur",
         "events": [
           {
             "id": "sajan-goth",
@@ -109,25 +132,65 @@ window.ROSERAIE_CONFIG = {
             "theme": "light",
             "kicker": "A Royal Feast",
             "title": "Sajan Goth",
-            "date": "19th January 2027",
-            "time": "1:00 PM Onwards",
-            "venue": "Hotel Ram Pratap Palace",
+            "date": "19th January · Tuesday 2027",
+            "time": "1:00 PM",
+            "venue": "Hotel Lakend, Udaipur",
             "image": "./assets/images/occasion-sajan-goth.webp",
+            "video": "./assets/video/occasion-sajan-goth.mp4",
             "startIso": "2027-01-19T13:00:00+05:30",
             "endIso": "2027-01-19T16:30:00+05:30"
           },
           {
-            "id": "baraat",
+            "id": "barat-prasthan",
             "tone": "light",
             "theme": "light",
-            "kicker": "House of Love",
-            "title": "Baraat",
-            "date": "19th January 2027",
-            "time": "7:00 PM Onwards",
-            "venue": "Hotel Ram Pratap Palace",
+            "kicker": "Royal Procession",
+            "title": "Barat Prasthan",
+            "date": "19th January · Tuesday 2027",
+            "time": "7:00 PM · Dinner 9:00 PM",
+            "venue": "Hotel Ram Pratap Palace, Fatehsagar Lake",
             "image": "./assets/images/occasion-baraat.webp",
+            "video": "./assets/video/occasion-baraat.mp4",
             "startIso": "2027-01-19T19:00:00+05:30",
-            "endIso": "2027-01-19T23:30:00+05:30"
+            "endIso": "2027-01-19T23:00:00+05:30"
+          },
+          {
+            "id": "sacred-promise",
+            "tone": "dark",
+            "theme": "dark",
+            "kicker": "Seven Vows",
+            "title": "The Sacred Promise",
+            "date": "19th January · Tuesday Night",
+            "time": "1:30 AM",
+            "venue": "Hotel Lakend, Udaipur",
+            "image": "./assets/images/occasion-sacred-promise.webp",
+            "video": "./assets/video/occasion-sacred-promise.mp4",
+            "startIso": "2027-01-20T01:30:00+05:30",
+            "endIso": "2027-01-20T04:00:00+05:30"
+          }
+        ]
+      },
+      {
+        "id": "day-3",
+        "dayName": "Reception · Thursday",
+        "dateLabel": "21st January 2027",
+        "venue": "Gwalia Blooms SBR, Ahmedabad",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Gwalia%20Blooms%20SBR%2C%20Sindhu%20Bhavan%20Marg%2C%20PRL%20Colony%2C%20Bodakdev%2C%20Ahmedabad",
+        "events": [
+          {
+            "id": "reception",
+            "tone": "light",
+            "theme": "light",
+            "kicker": "With Joy & Gratitude",
+            "title": "Reception",
+            "date": "21st January · Thursday 2027",
+            "time": "7:30 PM · followed by Dinner",
+            "venue": "Gwalia Blooms SBR, Sindhu Bhavan Marg, Bodakdev, Ahmedabad",
+            "note": "Your presence and blessings are our greatest gift",
+            "image": "./assets/images/occasion-reception.webp",
+            "video": "./assets/video/occasion-reception.mp4",
+            "startIso": "2027-01-21T19:30:00+05:30",
+            "endIso": "2027-01-21T23:00:00+05:30"
           }
         ]
       }
@@ -138,31 +201,38 @@ window.ROSERAIE_CONFIG = {
     "mapLabel": "View location",
     "items": [
       {
-        "title": "18th Jan · Haldi, Ring Ceremony & Glitter & Grooves",
+        "title": "18th & 19th Jan · Pithi & Petals, Engagement, Glitter & Grooves, Sajan Goth & The Sacred Promise",
         "name": "Hotel Lakend, Udaipur",
-        "address": "Udaipur, Rajasthan",
+        "address": "Fatehsagar Lake, Udaipur, Rajasthan",
         "mapHref": "https://share.google/tVI8uQLBL9v3kXwV8",
         "image": "./assets/images/venue-lakend.webp"
       },
       {
-        "title": "19th Jan · Sajan Goth & Baraat",
+        "title": "19th Jan · Barat Prasthan & Dinner",
         "name": "Hotel Ram Pratap Palace",
-        "address": "Udaipur, Rajasthan",
-        "mapHref": "https://www.google.com/maps/search/?api=1&query=Hotel%20Ram%20Pratap%20Palace%2C%20Udaipur%2C%20Rajasthan",
+        "address": "Fatehsagar Lake, Udaipur, Rajasthan",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Hotel%20Ram%20Pratap%20Palace%2C%20Fatehsagar%20Lake%2C%20Udaipur",
         "image": "./assets/images/venue-v2.webp"
+      },
+      {
+        "title": "21st Jan · Reception (7:30 PM followed by Dinner)",
+        "name": "Gwalia Blooms SBR",
+        "address": "Sindhu Bhavan Marg, PRL Colony, Bodakdev, Ahmedabad",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Gwalia%20Blooms%20SBR%2C%20Sindhu%20Bhavan%20Marg%2C%20PRL%20Colony%2C%20Bodakdev%2C%20Ahmedabad",
+        "image": "./assets/images/venue-reception.webp"
       }
     ]
   },
   "scratch": {
     "heading": "Save the Date",
     "note": "Scratch to reveal the dates",
-    "kicker": "The Wedding Celebration of Shivangi & Parth",
-    "day": "Monday & Tuesday",
-    "date": "18–19 January 2027",
-    "time": "Udaipur · Hotel Lakend & Hotel Ram Pratap Palace",
+    "kicker": "The Wedding Celebration of Parth & Shivangi",
+    "day": "18th – 21st January",
+    "date": "18–21 January 2027",
+    "time": "Udaipur & Ahmedabad",
     "calendar": "Add to calendar",
     "startIso": "2027-01-18T12:00:00+05:30",
-    "endIso": "2027-01-19T23:30:00+05:30"
+    "endIso": "2027-01-21T23:00:00+05:30"
   },
   "bismillah": {
     "script": "",
@@ -170,13 +240,13 @@ window.ROSERAIE_CONFIG = {
   },
   "dressCode": {
     "heading": "Attire",
-    "note": "Sun-kissed yellows & florals for Haldi; shimmering midnight blues & metallics for Ring Ceremony & Glitter & Grooves; royal silks & festive jewel tones for Sajan Goth & Baraat.",
+    "note": "Sun-kissed yellows & florals for Pithi & Petals; shimmering midnight blues & metallics for Engagement & Glitter & Grooves; royal silks & jewel tones for Sajan Goth, Barat Prasthan & The Sacred Promise; timeless elegance for Reception.",
     "swatches": [
       "#E6A82E",
       "#1B3B6F",
       "#5D2258",
       "#B08D57",
-      "#9E2A3B"
+      "#7C8C78"
     ]
   },
   "countdown": {
@@ -191,8 +261,8 @@ window.ROSERAIE_CONFIG = {
   },
   "dua": {
     "heading": "With love",
-    "script": "Two souls, one timeless celebration by the lakes of Udaipur.",
-    "translation": "May every ritual, song, and blessing surround Shivangi & Parth with lifelong joy."
+    "script": "Two souls, one timeless celebration from Udaipur to Ahmedabad.",
+    "translation": "Your presence and blessings are our greatest gift — may every ritual and song surround Parth & Shivangi with lifelong joy."
   },
   "rsvp": {
     "heading": "Kindly Reply",
@@ -220,7 +290,7 @@ window.ROSERAIE_CONFIG = {
   "media": {
     "coverVideo": "./assets/video/opening-v3-1.mp4",
     "coverPoster": "./assets/images/opening-poster-v3-1.webp",
-    "hero": "./assets/images/hero-v2.webp",
+    "hero": "./assets/images/couple-hero.webp",
     "collageTop": "./assets/images/collage-top-v2.webp",
     "collageBottom": "./assets/images/collage-bottom-v2.webp",
     "closing": "./assets/images/closing-v2.webp",
