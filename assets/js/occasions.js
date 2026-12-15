@@ -174,11 +174,7 @@
             </div>
           </div>
         </article>
-        <div class="occ-card__caption">
-          ${ev.kicker ? `<p class="occ-card__caption-script">${esc(ev.kicker)}</p>` : `<p class="occ-card__caption-script">${esc(ev.title)}</p>`}
-          <p class="occ-card__caption-sub">${esc(ev.kicker ? `${ev.title} · ${ev.time}` : ev.time)}</p>
-          ${ev.note ? `<p class="occ-card__caption-note">${esc(ev.note)}</p>` : ''}
-        </div>
+        ${ev.note ? `<p class="occ-card__caption-note">${esc(ev.note)}</p>` : ''}
       </div>
     `;
   }
@@ -248,28 +244,9 @@
 
     section.innerHTML = `
       <div class="occ-shell">
-        <header class="occ-header">
-          <p class="occ-eyebrow">${esc(occ.eyebrow)}</p>
-          <h2 class="occ-heading">${esc(occ.heading)}</h2>
-          <p class="occ-subtitle">${esc(occ.subtitle)}</p>
-          <div class="occ-cal-all-wrap">
-            <button type="button" class="occ-cal-all-btn" id="occAddAllCalBtn">
-              ${CAL_SVG}
-              <span>Add All Occasions to Calendar</span>
-            </button>
-          </div>
-        </header>
         ${daysHtml}
       </div>
     `;
-
-    const allBtn = section.querySelector('#occAddAllCalBtn');
-    if (allBtn && window.WedCalendar) {
-      window.WedCalendar.attach(allBtn, () => getAllCalendarEvents(cfg), {
-        heading: 'Parth & Shivangi — Celebrations',
-        note: '18–21 January 2027 · Udaipur & Ahmedabad'
-      });
-    }
 
     section.querySelectorAll('.occ-card').forEach((card) => {
       const open = () => {

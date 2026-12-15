@@ -84,8 +84,8 @@ window.ROSERAIE_CONFIG = {
             "date": "18th January · Monday 2027",
             "time": "12:00 PM · followed by Lunch",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-haldi-clean.webp",
-            "video": "./assets/video/occasion-haldi-clean.mp4",
+            "image": "./assets/images/occasion-haldi-custom.webp",
+            "video": "./assets/video/occasion-haldi-custom.mp4",
             "startIso": "2027-01-18T12:00:00+05:30",
             "endIso": "2027-01-18T16:00:00+05:30"
           },

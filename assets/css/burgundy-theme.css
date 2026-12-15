@@ -5,13 +5,15 @@
 }
 
 .t049 section.bg-white,
-.inv-section {
+.inv-section,
+.rs-occasions-section {
   background-color: #4d0e1c !important;
   background-image:
     radial-gradient(ellipse at 12% 16%, rgba(168, 36, 66, 0.35), transparent 52%),
     radial-gradient(ellipse at 88% 82%, rgba(215, 180, 114, 0.14), transparent 48%),
     linear-gradient(170deg, #5a1222 0%, #440b18 56%, #531020 100%) !important;
   color: #fbf3e6 !important;
+  border-top: 1px solid rgba(235, 208, 150, 0.14);
 }
 
 /* Override light-theme dark ink utilities inside burgundy sections */

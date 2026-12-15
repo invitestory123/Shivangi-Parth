@@ -1,14 +1,14 @@
 /* Bespoke occasion card showcase inspired by hand-painted Indian wedding stationery. */
 .rs-occasions-section {
-  background-color: #0b5a3c;
+  background-color: #4d0e1c;
   background-image:
-    radial-gradient(ellipse at 14% 12%, rgba(42, 178, 114, 0.34), transparent 52%),
-    radial-gradient(ellipse at 86% 84%, rgba(215, 188, 142, 0.2), transparent 50%),
-    linear-gradient(165deg, #0e6b47 0%, #094f34 52%, #0c5e3e 100%);
-  color: #f7efe2;
+    radial-gradient(ellipse at 14% 12%, rgba(168, 36, 66, 0.34), transparent 52%),
+    radial-gradient(ellipse at 86% 84%, rgba(215, 180, 114, 0.16), transparent 50%),
+    linear-gradient(170deg, #5a1222 0%, #440b18 56%, #531020 100%);
+  color: #fbf3e6;
   position: relative;
   overflow: hidden;
-  padding: 5.5rem 1.25rem;
+  padding: 4.25rem 1.25rem;
 }
 
 .occ-shell {
@@ -344,12 +344,12 @@
 
 .occ-card__lace--left {
   left: -10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M12,0 L12,20 L6,20 C2.5,18.2 1,14.5 1,10 C1,5.5 2.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='5.5' cy='10' r='2' fill='%23094f34' fill-opacity='0.42'/%3E%3Ccircle cx='8.5' cy='4' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3Ccircle cx='8.5' cy='16' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M12,0 L12,20 L6,20 C2.5,18.2 1,14.5 1,10 C1,5.5 2.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='5.5' cy='10' r='2' fill='%23470d1a' fill-opacity='0.48'/%3E%3Ccircle cx='8.5' cy='4' r='1' fill='%23470d1a' fill-opacity='0.34'/%3E%3Ccircle cx='8.5' cy='16' r='1' fill='%23470d1a' fill-opacity='0.34'/%3E%3C/svg%3E");
 }
 
 .occ-card__lace--right {
   right: -10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M0,0 L0,20 L6,20 C9.5,18.2 11,14.5 11,10 C11,5.5 9.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='6.5' cy='10' r='2' fill='%23094f34' fill-opacity='0.42'/%3E%3Ccircle cx='3.5' cy='4' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3Ccircle cx='3.5' cy='16' r='1' fill='%23094f34' fill-opacity='0.3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20'%3E%3Cpath d='M0,0 L0,20 L6,20 C9.5,18.2 11,14.5 11,10 C11,5.5 9.5,1.8 6,0 Z' fill='%23f7f2e8'/%3E%3Ccircle cx='6.5' cy='10' r='2' fill='%23470d1a' fill-opacity='0.48'/%3E%3Ccircle cx='3.5' cy='4' r='1' fill='%23470d1a' fill-opacity='0.34'/%3E%3Ccircle cx='3.5' cy='16' r='1' fill='%23470d1a' fill-opacity='0.34'/%3E%3C/svg%3E");
 }
 
 .occ-card__media {
@@ -384,7 +384,7 @@
 .occ-card__overlay {
   position: absolute;
   inset: 0 0 auto 0;
-  padding: 1.05rem 1.15rem 2.2rem;
+  padding: 1.15rem 1rem 2.6rem;
   text-align: center;
   z-index: 2;
   pointer-events: none;
@@ -393,116 +393,118 @@
 .occ-card--light .occ-card__overlay {
   background: linear-gradient(
     to bottom,
-    rgba(252, 248, 242, 0.88) 0%,
-    rgba(252, 248, 242, 0.68) 58%,
-    rgba(252, 248, 242, 0) 100%
+    rgba(255, 252, 246, 0.94) 0%,
+    rgba(255, 252, 246, 0.80) 64%,
+    rgba(255, 252, 246, 0) 100%
   );
-  color: #2c2420;
+  color: #16100e;
 }
 
 .occ-card--dark .occ-card__overlay {
   background: linear-gradient(
     to bottom,
-    rgba(11, 18, 36, 0.84) 0%,
-    rgba(11, 18, 36, 0.56) 62%,
-    rgba(11, 18, 36, 0) 100%
+    rgba(8, 14, 32, 0.92) 0%,
+    rgba(8, 14, 32, 0.68) 66%,
+    rgba(8, 14, 32, 0) 100%
   );
-  color: #fbf5e9;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
 .occ-card--plum .occ-card__overlay {
   background: linear-gradient(
     to bottom,
-    rgba(36, 12, 34, 0.88) 0%,
-    rgba(36, 12, 34, 0.58) 62%,
+    rgba(36, 12, 34, 0.92) 0%,
+    rgba(36, 12, 34, 0.68) 66%,
     rgba(36, 12, 34, 0) 100%
   );
-  color: #fbf5e9;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
 .occ-card__kicker {
   font-family: var(--ff-blosta-script), Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.15rem, 2.4vw, 1.38rem);
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: 0.015em;
+  font-size: clamp(1.75rem, 4.2vw, 2.08rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .occ-card--light .occ-card__kicker {
-  color: #8b223e;
+  color: #7c142e;
 }
 
 .occ-card--dark .occ-card__kicker,
 .occ-card--plum .occ-card__kicker {
-  color: #edd091;
+  color: #f5dc9b;
 }
 
 .occ-card__title {
-  margin-top: 0.15rem;
+  margin-top: 0.22rem;
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .occ-card__title--hero {
   font-family: var(--ff-blosta-script), Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.22rem, 2.5vw, 1.48rem);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.78rem, 4.2vw, 2.12rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
   text-transform: none;
-  color: #8b223e;
+  color: #7c142e;
 }
 
 .occ-card__date {
-  margin-top: 0.22rem;
+  margin-top: 0.28rem;
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.92;
 }
 
 .occ-card__time {
-  margin-top: 0.2rem;
+  margin-top: 0.24rem;
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  font-weight: 500;
+  font-size: 1.04rem;
+  letter-spacing: 0.04em;
+  font-weight: 700;
 }
 
 .occ-card__venue {
-  margin-top: 0.1rem;
+  margin-top: 0.16rem;
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 0.7rem;
-  opacity: 0.88;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 /* Caption below each card matching reference showcase */
 .occ-card__caption {
-  margin-top: 0.95rem;
+  margin-top: 1rem;
   text-align: center;
 }
 
 .occ-card__caption-script {
   font-family: var(--ff-blosta-script), Georgia, serif;
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
   font-weight: 500;
   line-height: 1.2;
-  color: #f3e9da;
+  color: #fbf3e6;
 }
 
 .occ-card__caption-sub {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #d7bc8e;
+  color: #ebd096;
 }
 
 /* Lightbox modal for inspecting occasion artwork up close */

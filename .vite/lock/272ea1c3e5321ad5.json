@@ -3,11 +3,11 @@
   "root": "F:/exotic",
   "configFile": null,
   "mode": "development",
-  "pid": 8392,
-  "startTime": "win32:639327405961229313",
+  "pid": 2104,
+  "startTime": "win32:639329174495491790",
   "urls": {
     "local": [
-      "http://localhost:5173/"
+      "http://localhost:5174/"
     ],
     "network": []
   }
