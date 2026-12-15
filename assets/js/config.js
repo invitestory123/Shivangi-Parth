@@ -35,7 +35,7 @@ window.ROSERAIE_CONFIG = {
     "steps": [
       {
         "time": "18 Jan · 12:00 PM",
-        "label": "Pithi & Petals · Hotel Lakend, Udaipur"
+        "label": "Haldi · Hotel Lakend, Udaipur"
       },
       {
         "time": "18 Jan · 6:00 PM",
@@ -66,7 +66,7 @@ window.ROSERAIE_CONFIG = {
   "occasions": {
     "eyebrow": "18–21 January 2027 · Udaipur & Ahmedabad",
     "heading": "The Celebrations",
-    "subtitle": "From sunlit Pithi & Petals and lakeside vows in Udaipur to our evening Reception in Ahmedabad.",
+    "subtitle": "From sunlit Haldi and lakeside vows in Udaipur to our evening Reception in Ahmedabad.",
     "days": [
       {
         "id": "day-1",
@@ -79,13 +79,13 @@ window.ROSERAIE_CONFIG = {
             "id": "pithi-petals",
             "tone": "light",
             "theme": "light",
-            "kicker": "Sunkissed & Sacred",
-            "title": "Pithi & Petals",
+            "kicker": "Pithi & Petals",
+            "title": "Haldi",
             "date": "18th January · Monday 2027",
             "time": "12:00 PM · followed by Lunch",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-haldi.webp",
-            "video": "./assets/video/occasion-haldi.mp4",
+            "image": "./assets/images/occasion-haldi-clean.webp",
+            "video": "./assets/video/occasion-haldi-clean.mp4",
             "startIso": "2027-01-18T12:00:00+05:30",
             "endIso": "2027-01-18T16:00:00+05:30"
           },
@@ -105,15 +105,15 @@ window.ROSERAIE_CONFIG = {
           },
           {
             "id": "glitter-grooves",
-            "tone": "plum",
-            "theme": "plum",
-            "kicker": "Cheers & Dance",
+            "tone": "light",
+            "theme": "light",
+            "kicker": "",
             "title": "Glitter & Grooves",
             "date": "18th January · Monday 2027",
             "time": "7:30 PM · followed by Dinner",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-glitter.webp",
-            "video": "./assets/video/occasion-glitter.mp4",
+            "image": "./assets/images/occasion-sangeet-clean.webp",
+            "video": "./assets/video/occasion-sangeet-clean.mp4",
             "startIso": "2027-01-18T19:30:00+05:30",
             "endIso": "2027-01-18T23:30:00+05:30"
           }
@@ -156,15 +156,15 @@ window.ROSERAIE_CONFIG = {
           },
           {
             "id": "sacred-promise",
-            "tone": "dark",
-            "theme": "dark",
+            "tone": "light",
+            "theme": "light",
             "kicker": "Seven Vows",
             "title": "The Sacred Promise",
             "date": "19th January · Tuesday Night",
             "time": "1:30 AM",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-sacred-promise.webp",
-            "video": "./assets/video/occasion-sacred-promise.mp4",
+            "image": "./assets/images/occasion-wedding-clean.webp",
+            "video": "./assets/video/occasion-wedding-clean.mp4",
             "startIso": "2027-01-20T01:30:00+05:30",
             "endIso": "2027-01-20T04:00:00+05:30"
           }
@@ -201,7 +201,7 @@ window.ROSERAIE_CONFIG = {
     "mapLabel": "View location",
     "items": [
       {
-        "title": "18th & 19th Jan · Pithi & Petals, Engagement, Glitter & Grooves, Sajan Goth & The Sacred Promise",
+        "title": "18th & 19th Jan · Haldi, Engagement, Glitter & Grooves, Sajan Goth & The Sacred Promise",
         "name": "Hotel Lakend, Udaipur",
         "address": "Fatehsagar Lake, Udaipur, Rajasthan",
         "mapHref": "https://share.google/tVI8uQLBL9v3kXwV8",
@@ -240,7 +240,7 @@ window.ROSERAIE_CONFIG = {
   },
   "dressCode": {
     "heading": "Attire",
-    "note": "Sun-kissed yellows & florals for Pithi & Petals; shimmering midnight blues & metallics for Engagement & Glitter & Grooves; royal silks & jewel tones for Sajan Goth, Barat Prasthan & The Sacred Promise; timeless elegance for Reception.",
+    "note": "Sun-kissed yellows & florals for Haldi; shimmering midnight blues & metallics for Engagement & Glitter & Grooves; royal silks & jewel tones for Sajan Goth, Barat Prasthan & The Sacred Promise; timeless elegance for Reception.",
     "swatches": [
       "#E6A82E",
       "#1B3B6F",

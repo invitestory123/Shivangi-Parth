@@ -25,19 +25,23 @@
     padding-top: 3.4rem;
   }
 }
+
 /* Frame real couple hero photo (Parth & Shivangi) cleanly across desktop & mobile. */
 .rs-hero img[src*="couple-hero"] {
   object-fit: cover !important;
   object-position: 60% 58% !important;
 }
-.rs-hero > .relative.z-10 {
+
+.rs-hero>.relative.z-10 {
   margin-top: -12vh;
 }
+
 @media (max-width: 640px) {
   .rs-hero img[src*="couple-hero"] {
     object-position: 62% 55% !important;
   }
-  .rs-hero > .relative.z-10 {
+
+  .rs-hero>.relative.z-10 {
     margin-top: -20vh;
   }
 }

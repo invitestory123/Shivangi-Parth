@@ -100,8 +100,8 @@
               : ''
           }
           <div class="occ-card__overlay">
-            <p class="occ-card__kicker">${esc(ev.kicker)}</p>
-            <p class="occ-card__title">${esc(ev.title)}</p>
+            ${ev.kicker ? `<p class="occ-card__kicker">${esc(ev.kicker)}</p>` : ''}
+            <p class="${ev.kicker ? 'occ-card__title' : 'occ-card__title occ-card__title--hero'}">${esc(ev.title)}</p>
             <p class="occ-card__date">${esc(ev.date)}</p>
             <p class="occ-card__time">${esc(ev.time)}</p>
             <p class="occ-card__venue">${esc(ev.venue)}</p>
@@ -166,8 +166,8 @@
                 : ''
             }
             <div class="occ-card__overlay">
-              <p class="occ-card__kicker">${esc(ev.kicker)}</p>
-              <h4 class="occ-card__title">${esc(ev.title)}</h4>
+              ${ev.kicker ? `<p class="occ-card__kicker">${esc(ev.kicker)}</p>` : ''}
+              <h4 class="${ev.kicker ? 'occ-card__title' : 'occ-card__title occ-card__title--hero'}">${esc(ev.title)}</h4>
               <p class="occ-card__date">${esc(ev.date)}</p>
               <p class="occ-card__time">${esc(ev.time)}</p>
               <p class="occ-card__venue">${esc(ev.venue)}</p>
@@ -175,8 +175,8 @@
           </div>
         </article>
         <div class="occ-card__caption">
-          <p class="occ-card__caption-script">${esc(ev.kicker)}</p>
-          <p class="occ-card__caption-sub">${esc(ev.title)} · ${esc(ev.time)}</p>
+          ${ev.kicker ? `<p class="occ-card__caption-script">${esc(ev.kicker)}</p>` : `<p class="occ-card__caption-script">${esc(ev.title)}</p>`}
+          <p class="occ-card__caption-sub">${esc(ev.kicker ? `${ev.title} · ${ev.time}` : ev.time)}</p>
           ${ev.note ? `<p class="occ-card__caption-note">${esc(ev.note)}</p>` : ''}
         </div>
       </div>

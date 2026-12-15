@@ -447,6 +447,16 @@
   text-transform: uppercase;
 }
 
+.occ-card__title--hero {
+  font-family: var(--ff-blosta-script), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.5vw, 1.48rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #8b223e;
+}
+
 .occ-card__date {
   margin-top: 0.22rem;
   font-family: var(--ff-cormorant), Georgia, serif;

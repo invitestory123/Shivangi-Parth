@@ -1,0 +1,212 @@
+/* Royal Burgundy & Champagne Gold theme for the inside invitation sections. */
+.t049 {
+  background: #470d1a;
+  color: #fbf3e6;
+}
+
+.t049 section.bg-white,
+.inv-section {
+  background-color: #4d0e1c !important;
+  background-image:
+    radial-gradient(ellipse at 12% 16%, rgba(168, 36, 66, 0.35), transparent 52%),
+    radial-gradient(ellipse at 88% 82%, rgba(215, 180, 114, 0.14), transparent 48%),
+    linear-gradient(170deg, #5a1222 0%, #440b18 56%, #531020 100%) !important;
+  color: #fbf3e6 !important;
+}
+
+/* Override light-theme dark ink utilities inside burgundy sections */
+.t049 section.bg-white [class*="text-[#2c2420]"],
+.t049 section.bg-white [class*="text-gray-800"],
+.t049 section.bg-white [class*="text-gray-700"],
+.t049 section.bg-white [class*="text-gray-600"] {
+  color: #fbf3e6 !important;
+}
+
+.t049 section.bg-white [class*="text-[#2c2420]/6"],
+.t049 section.bg-white [class*="text-[#2c2420]/7"],
+.t049 section.bg-white [class*="text-[#2c2420]/4"],
+.t049 section.bg-white [class*="text-gray-500"] {
+  color: rgba(246, 232, 212, 0.8) !important;
+}
+
+.t049 section.bg-white [class*="text-[#d0bca1]"],
+.t049 section.bg-white [class*="text-[#876d49]"],
+.t049 section.bg-white [class*="text-[#b08d57]"],
+.t049 section.bg-white [class*="text-[#b8a283]"] {
+  color: #ebd096 !important;
+}
+
+.t049 section.bg-white .bg-gray-500\/60 {
+  background-color: rgba(235, 208, 150, 0.36) !important;
+}
+
+.t049 section.bg-white [class*="border-[#d0bca1]"],
+.t049 section.bg-white [class*="border-[#2c2420]"] {
+  border-color: rgba(235, 208, 150, 0.42) !important;
+}
+
+/* Botanical branch watermark subtle gold-ivory glow on burgundy */
+.inv-section::before,
+.t049 section:has(.rs-dua)::before {
+  opacity: 0.14 !important;
+  filter: brightness(1.45) contrast(1.05);
+}
+
+/* Ornament divider inside burgundy sections */
+.t049 section.bg-white img[src*="ornament-v2"] {
+  opacity: 0.72;
+  filter: drop-shadow(0 2px 10px rgba(235, 208, 150, 0.2));
+}
+
+/* 1st Page Family Invitation (P & S) */
+.inv-mantra {
+  color: #f3d99d;
+}
+
+.inv-shloka {
+  color: rgba(251, 243, 230, 0.88);
+}
+
+.inv-divider {
+  background: rgba(235, 208, 150, 0.48);
+}
+
+.inv-section .rs-monogram,
+.inv-section .rs-amp {
+  color: #ebd096 !important;
+}
+
+.inv-blessings,
+.inv-with,
+.inv-regards {
+  color: #ebd096;
+}
+
+.inv-intro,
+.inv-dates {
+  color: rgba(251, 243, 230, 0.86);
+}
+
+.inv-name {
+  color: #fbf3e6;
+}
+
+.inv-lineage {
+  color: rgba(251, 243, 230, 0.8);
+}
+
+/* Save the Date scratch card */
+#rsScratch {
+  background: linear-gradient(145deg, #3a0914 0%, #5a1223 100%) !important;
+  border-color: rgba(235, 208, 150, 0.5) !important;
+  box-shadow: 0 22px 46px -14px rgba(15, 2, 5, 0.65) !important;
+}
+
+#rsScratch .rs-scratch-date,
+#rsScratch span {
+  color: #fbf3e6 !important;
+}
+
+#rsScratch span:first-of-type,
+#rsScratch span:last-of-type {
+  color: #ebd096 !important;
+}
+
+#addCalBtn {
+  border-color: rgba(235, 208, 150, 0.62) !important;
+  color: #fbf3e6 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+#addCalBtn:hover {
+  background: #ebd096 !important;
+  border-color: #ebd096 !important;
+  color: #3a0914 !important;
+}
+
+/* Venue cards on burgundy */
+.t049 section.bg-white article:has(img[src*="venue"]) {
+  background: linear-gradient(155deg, #380813 0%, #541020 100%) !important;
+  border-color: rgba(235, 208, 150, 0.36) !important;
+  box-shadow: 0 24px 48px -18px rgba(10, 1, 4, 0.65) !important;
+}
+
+.t049 section.bg-white article:has(img[src*="venue"]) span {
+  border-color: rgba(235, 208, 150, 0.45) !important;
+  color: #ebd096 !important;
+}
+
+.t049 section.bg-white article:has(img[src*="venue"]) a {
+  border-color: rgba(235, 208, 150, 0.6) !important;
+  color: #fbf3e6 !important;
+}
+
+.t049 section.bg-white article:has(img[src*="venue"]) a:hover {
+  background: #ebd096 !important;
+  border-color: #ebd096 !important;
+  color: #380813 !important;
+}
+
+/* RSVP Card & Form */
+#rsvpBox {
+  background: linear-gradient(155deg, #380813 0%, #541020 100%) !important;
+  border-color: rgba(235, 208, 150, 0.38) !important;
+  box-shadow: 0 24px 48px -18px rgba(10, 1, 4, 0.65) !important;
+}
+
+#rsvpForm input {
+  color: #fbf3e6 !important;
+  border-color: rgba(235, 208, 150, 0.35) !important;
+}
+
+#rsvpForm input:focus {
+  background: rgba(235, 208, 150, 0.08) !important;
+  border-color: #ebd096 !important;
+}
+
+.t049 .rs-label {
+  color: #dfbe7e !important;
+}
+
+.rs-field:focus + .rs-label,
+.rs-field:not(:placeholder-shown) + .rs-label {
+  color: #f3d99d !important;
+}
+
+.t049 .rs-choice {
+  border-color: rgba(235, 208, 150, 0.42) !important;
+  color: #fbf3e6 !important;
+}
+
+.t049 .rs-choice:hover {
+  border-color: #ebd096 !important;
+}
+
+.t049 .rs-choice:has(input:checked) {
+  background: #ebd096 !important;
+  border-color: #ebd096 !important;
+  color: #380813 !important;
+  font-weight: 600;
+}
+
+#rsvpForm button[type="submit"] {
+  border-color: rgba(235, 208, 150, 0.62) !important;
+  color: #fbf3e6 !important;
+}
+
+#rsvpForm button[type="submit"]:hover {
+  background: #ebd096 !important;
+  border-color: #ebd096 !important;
+  color: #380813 !important;
+}
+
+#rsvpErr {
+  color: #ffb8b2 !important;
+}
+
+/* Floating music control pill */
+#musicBtn {
+  background: rgba(54, 9, 20, 0.72) !important;
+  border-color: rgba(235, 208, 150, 0.5) !important;
+  color: #fbf3e6 !important;
+}
