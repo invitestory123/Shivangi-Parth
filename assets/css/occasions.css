@@ -612,4 +612,97 @@
   .occ-modal-back {
     transition: none;
   }
+  .occ-journey__plane {
+    animation: none;
+    top: 50%;
+  }
+}
+
+/* Udaipur -> Ahmedabad animated journey transition card (inspired by 1(2).mp4) */
+.occ-journey {
+  margin: 3.5rem auto 3.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.occ-journey__card {
+  position: relative;
+  width: calc(100% - 20px);
+  max-width: 22.5rem;
+  background: #f9f3e8;
+  color: #5c1123;
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(247, 242, 232, 0.75);
+}
+
+.occ-journey__inner {
+  padding: 2.35rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.occ-journey__eyebrow {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8b6a3e;
+  margin-bottom: 1.15rem;
+}
+
+.occ-journey__city {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #5c1123;
+}
+
+.occ-journey__track {
+  position: relative;
+  width: 36px;
+  height: 11.5rem;
+  margin: 1rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.occ-journey__line {
+  width: 0;
+  height: 100%;
+  border-left: 2px dashed rgba(92, 17, 35, 0.28);
+}
+
+.occ-journey__plane {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%) rotate(180deg);
+  color: #6b1328;
+  filter: drop-shadow(0 4px 8px rgba(92, 17, 35, 0.18));
+  animation: occ-plane-glide 3.6s ease-in-out infinite;
+}
+
+@keyframes occ-plane-glide {
+  0% {
+    top: 8%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(180deg) scale(0.92);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(180deg) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(180deg) scale(1);
+  }
+  100% {
+    top: 92%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(180deg) scale(0.92);
+  }
 }

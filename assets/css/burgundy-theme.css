@@ -129,8 +129,31 @@
 /* Venue cards on burgundy */
 .t049 section.bg-white article:has(img[src*="venue"]) {
   background: linear-gradient(155deg, #380813 0%, #541020 100%) !important;
-  border-color: rgba(235, 208, 150, 0.36) !important;
+  border-color: rgba(235, 208, 150, 0.42) !important;
   box-shadow: 0 24px 48px -18px rgba(10, 1, 4, 0.65) !important;
+}
+
+.t049 section.bg-white article:has(img[src*="venue"]) .rs-venue-wrap {
+  width: min(100%, 20rem) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.t049 section.bg-white article:has(img[src*="venue"]) .rs-venue-wrap > div {
+  display: none !important;
+}
+
+.t049 section.bg-white article:has(img[src*="venue"]) img[src*="venue"] {
+  mix-blend-mode: normal !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  object-position: 50% 45% !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(235, 208, 150, 0.6) !important;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(235, 208, 150, 0.08) !important;
+  filter: brightness(1.12) contrast(1.05) saturate(1.06) !important;
+  animation: none !important;
 }
 
 .t049 section.bg-white article:has(img[src*="venue"]) span {

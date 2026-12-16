@@ -37,6 +37,41 @@
     if (collageSec) collageSec.remove();
   }
 
+  function removeDressCodeSection(cfg) {
+    const heading = (cfg?.dressCode?.heading || 'Attire').trim().toLowerCase();
+    document.querySelectorAll('.t049 section').forEach((sec) => {
+      const hasSwatch = sec.querySelector('span > i[style*="background-color"]');
+      const title = sec.querySelector('p')?.textContent?.trim().toLowerCase();
+      if (hasSwatch && title === heading) {
+        sec.remove();
+      }
+    });
+  }
+
+  function renderJourneyCard() {
+    return `
+      <div class="occ-journey" aria-label="Journey from Udaipur to Ahmedabad">
+        <div class="occ-journey__card">
+          <span class="occ-card__lace occ-card__lace--left" aria-hidden="true"></span>
+          <span class="occ-card__lace occ-card__lace--right" aria-hidden="true"></span>
+          <div class="occ-journey__inner">
+            <p class="occ-journey__eyebrow">20th January 2027 · Next Stop</p>
+            <p class="occ-journey__city">Udaipur</p>
+            <div class="occ-journey__track" aria-hidden="true">
+              <span class="occ-journey__line"></span>
+              <span class="occ-journey__plane">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="occ-journey__city">Ahmedabad</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function enhanceInvitationSection(cfg) {
     const invSec = document.querySelector('.rs-monogram')?.closest('section');
     if (!invSec || invSec.dataset.invEnhanced === '1') return;
@@ -199,6 +234,7 @@
     if (!cfg) return;
 
     removeStockCollage();
+    removeDressCodeSection(cfg);
     enhanceInvitationSection(cfg);
     upgradeSaveDateCalendar(cfg);
 
@@ -214,7 +250,7 @@
 
     const lookup = new Map();
     const daysHtml = occ.days
-      .map((day) => {
+      .map((day, idx) => {
         day.events.forEach((ev) => lookup.set(ev.id, { ev, day }));
         const gridClass =
           day.events.length === 1
@@ -222,6 +258,7 @@
             : day.events.length === 2
               ? 'occ-grid occ-grid--two'
               : 'occ-grid';
+        const journeyHtml = day.id === 'day-2' && occ.days[idx + 1]?.id === 'day-3' ? renderJourneyCard() : '';
         return `
           <div class="occ-day-block">
             <div class="occ-day-bar">
@@ -238,6 +275,7 @@
               ${day.events.map(renderCard).join('')}
             </div>
           </div>
+          ${journeyHtml}
         `;
       })
       .join('');

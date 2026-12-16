@@ -1,7 +1,7 @@
 window.ROSERAIE_CONFIG = {
   "meta": {
     "title": "Parth & Shivangi — Wedding Celebration · 18–21 January 2027",
-    "description": "With the blessings of Lord Ganesha and Shri Sathya Sai Baba, you are warmly invited to the Wedding Celebrations of Parth & Shivangi · 18–21 January 2027."
+    "description": "With the blessings of Lord Ganesha, you are warmly invited to the Wedding Celebrations of Parth & Shivangi · 18–21 January 2027."
   },
   "names": {
     "groom": "Parth",
@@ -18,7 +18,7 @@ window.ROSERAIE_CONFIG = {
   "invitation": {
     "mantra": "॥ ॐ श्री गणेशाय नमः ॥",
     "shloka": "विघ्न हरण मंगल करण, श्री गणपति महाराज ।\nप्रथम निमंत्रण आपको, सिद्ध करो सब काज ॥",
-    "blessings": "With the blessings of Lord Ganesha & Shri Sathya Sai Baba",
+    "blessings": "With the blessings of Lord Ganesha",
     "message": "With the blessings of our elders,\nwe cordially invite you to join us on the joyous occasion\nof the wedding celebration of",
     "groomDetails": [
       "Grandson of Lt. Smt. Sulochanadevi & Lt. Shri Attarchand Rangras",
@@ -51,7 +51,7 @@ window.ROSERAIE_CONFIG = {
       },
       {
         "time": "19 Jan · 7:00 PM",
-        "label": "Barat Prasthan & Dinner · Hotel Ram Pratap Palace"
+        "label": "Barat Prasthan · Hotel Ram Pratap Palace"
       },
       {
         "time": "19 Jan · 1:30 AM",
@@ -84,8 +84,8 @@ window.ROSERAIE_CONFIG = {
             "date": "18th January · Monday 2027",
             "time": "12:00 PM · followed by Lunch",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-haldi-custom.webp",
-            "video": "./assets/video/occasion-haldi-custom.mp4",
+            "image": "./assets/images/occasion-haldi-v2.webp",
+            "video": "./assets/video/occasion-haldi-v2.mp4",
             "startIso": "2027-01-18T12:00:00+05:30",
             "endIso": "2027-01-18T16:00:00+05:30"
           },
@@ -112,8 +112,8 @@ window.ROSERAIE_CONFIG = {
             "date": "18th January · Monday 2027",
             "time": "7:30 PM · followed by Dinner",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-sangeet-clean.webp",
-            "video": "./assets/video/occasion-sangeet-clean.mp4",
+            "image": "./assets/images/occasion-sangeet-v2.webp",
+            "video": "./assets/video/occasion-sangeet-v2.mp4",
             "startIso": "2027-01-18T19:30:00+05:30",
             "endIso": "2027-01-18T23:30:00+05:30"
           }
@@ -147,10 +147,10 @@ window.ROSERAIE_CONFIG = {
             "kicker": "Royal Procession",
             "title": "Barat Prasthan",
             "date": "19th January · Tuesday 2027",
-            "time": "7:00 PM · Dinner 9:00 PM",
+            "time": "7:00 PM",
             "venue": "Hotel Ram Pratap Palace, Fatehsagar Lake",
-            "image": "./assets/images/occasion-baraat.webp",
-            "video": "./assets/video/occasion-baraat.mp4",
+            "image": "./assets/images/occasion-baraat-v2.webp",
+            "video": "./assets/video/occasion-baraat-v2.mp4",
             "startIso": "2027-01-19T19:00:00+05:30",
             "endIso": "2027-01-19T23:00:00+05:30"
           },
@@ -163,8 +163,8 @@ window.ROSERAIE_CONFIG = {
             "date": "19th January · Tuesday Night",
             "time": "1:30 AM",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-wedding-clean.webp",
-            "video": "./assets/video/occasion-wedding-clean.mp4",
+            "image": "./assets/images/occasion-wedding-v2.webp",
+            "video": "./assets/video/occasion-wedding-v2.mp4",
             "startIso": "2027-01-20T01:30:00+05:30",
             "endIso": "2027-01-20T04:00:00+05:30"
           }
@@ -208,7 +208,7 @@ window.ROSERAIE_CONFIG = {
         "image": "./assets/images/venue-lakend.webp"
       },
       {
-        "title": "19th Jan · Barat Prasthan & Dinner",
+        "title": "19th Jan · Barat Prasthan",
         "name": "Hotel Ram Pratap Palace",
         "address": "Fatehsagar Lake, Udaipur, Rajasthan",
         "mapHref": "https://www.google.com/maps/search/?api=1&query=Hotel%20Ram%20Pratap%20Palace%2C%20Fatehsagar%20Lake%2C%20Udaipur",
@@ -281,15 +281,15 @@ window.ROSERAIE_CONFIG = {
     "line": "We will wait for you with love"
   },
   "music": {
-    "src": "./assets/audio/music.mp3",
+    "src": "./assets/audio/music.mp3?v=2",
     "play": "Play",
     "mute": "Mute",
     "playAria": "Play background music",
     "pauseAria": "Pause background music"
   },
   "media": {
-    "coverVideo": "./assets/video/opening-v3-1.mp4",
-    "coverPoster": "./assets/images/opening-poster-v3-1.webp",
+    "coverVideo": "./assets/video/opening-v3-burgundy.mp4",
+    "coverPoster": "./assets/images/opening-poster-v3-burgundy.webp",
     "hero": "./assets/images/couple-hero.webp",
     "collageTop": "./assets/images/collage-top-v2.webp",
     "collageBottom": "./assets/images/collage-bottom-v2.webp",
