@@ -18,7 +18,7 @@ window.ROSERAIE_CONFIG = {
   "invitation": {
     "mantra": "॥ ॐ श्री गणेशाय नमः ॥",
     "shloka": "विघ्न हरण मंगल करण, श्री गणपति महाराज ।\nप्रथम निमंत्रण आपको, सिद्ध करो सब काज ॥",
-    "blessings": "With the blessings of Lord Ganesha",
+    "blessings": "",
     "message": "With the blessings of our elders,\nwe cordially invite you to join us on the joyous occasion\nof the wedding celebration of",
     "groomDetails": [
       "Grandson of Lt. Smt. Sulochanadevi & Lt. Shri Attarchand Rangras",
@@ -84,8 +84,8 @@ window.ROSERAIE_CONFIG = {
             "date": "18th January · Monday 2027",
             "time": "12:00 PM · followed by Lunch",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-haldi-v2.webp",
-            "video": "./assets/video/occasion-haldi-v2.mp4",
+            "image": "./assets/images/occasion-haldi-v2.webp?v=3",
+            "video": "./assets/video/occasion-haldi-v2.mp4?v=3",
             "startIso": "2027-01-18T12:00:00+05:30",
             "endIso": "2027-01-18T16:00:00+05:30"
           },
@@ -112,8 +112,8 @@ window.ROSERAIE_CONFIG = {
             "date": "18th January · Monday 2027",
             "time": "7:30 PM · followed by Dinner",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-sangeet-v2.webp",
-            "video": "./assets/video/occasion-sangeet-v2.mp4",
+            "image": "./assets/images/occasion-sangeet-v2.webp?v=3",
+            "video": "./assets/video/occasion-sangeet-v2.mp4?v=3",
             "startIso": "2027-01-18T19:30:00+05:30",
             "endIso": "2027-01-18T23:30:00+05:30"
           }
@@ -163,8 +163,8 @@ window.ROSERAIE_CONFIG = {
             "date": "19th January · Tuesday Night",
             "time": "1:30 AM",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-wedding-v2.webp",
-            "video": "./assets/video/occasion-wedding-v2.mp4",
+            "image": "./assets/images/occasion-wedding-v2.webp?v=3",
+            "video": "./assets/video/occasion-wedding-v2.mp4?v=3",
             "startIso": "2027-01-20T01:30:00+05:30",
             "endIso": "2027-01-20T04:00:00+05:30"
           }
@@ -288,8 +288,8 @@ window.ROSERAIE_CONFIG = {
     "pauseAria": "Pause background music"
   },
   "media": {
-    "coverVideo": "./assets/video/opening-v3-burgundy.mp4",
-    "coverPoster": "./assets/images/opening-poster-v3-burgundy.webp",
+    "coverVideo": "./assets/video/opening-v3-burgundy.mp4?v=3",
+    "coverPoster": "./assets/images/opening-poster-v3-burgundy.webp?v=3",
     "hero": "./assets/images/couple-hero.webp",
     "collageTop": "./assets/images/collage-top-v2.webp",
     "collageBottom": "./assets/images/collage-bottom-v2.webp",

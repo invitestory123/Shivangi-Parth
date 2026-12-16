@@ -48,6 +48,11 @@
     });
   }
 
+  function removeRsvpAndClosingSections() {
+    document.querySelector('#rsvpBox, #rsvpForm')?.closest('section')?.remove();
+    document.querySelector('#closing, .rs-closing')?.closest('section')?.remove();
+  }
+
   function renderJourneyCard() {
     return `
       <div class="occ-journey" aria-label="Journey from Udaipur to Ahmedabad">
@@ -235,6 +240,7 @@
 
     removeStockCollage();
     removeDressCodeSection(cfg);
+    removeRsvpAndClosingSections();
     enhanceInvitationSection(cfg);
     upgradeSaveDateCalendar(cfg);
 
