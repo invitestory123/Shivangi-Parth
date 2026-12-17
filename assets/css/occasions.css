@@ -706,3 +706,132 @@
     transform: translate(-50%, -50%) rotate(180deg) scale(0.92);
   }
 }
+
+/* Bespoke Royal Burgundy RSVP Contact Slide */
+.rsvp-contact-section {
+  position: relative;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.5rem 7rem;
+  background-color: #3a0914;
+  background-image:
+    linear-gradient(to bottom, rgba(68, 11, 24, 0.85) 0%, rgba(58, 9, 20, 0.18) 18%, rgba(58, 9, 20, 0.24) 84%, rgba(56, 8, 19, 0.92) 100%),
+    var(--rsvp-bg, url('../images/rsvp-bg-v2.webp'));
+  background-size: cover;
+  background-position: center bottom;
+  color: #fbf3e6;
+  overflow: hidden;
+}
+
+.rsvp-contact-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 24.5rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rsvp-contact-quote {
+  font-family: var(--ff-blosta-script), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.55rem, 5.2vw, 2.05rem);
+  line-height: 1.35;
+  color: #fbf3e6;
+  text-shadow: 0 2px 14px rgba(15, 2, 5, 0.72);
+}
+
+.rsvp-contact-rule,
+.rsvp-contact-subrule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 1.3rem auto;
+  width: 78%;
+}
+
+.rsvp-contact-subrule {
+  margin: 0.55rem auto 1.15rem;
+  width: 92%;
+}
+
+.rsvp-contact-rule span,
+.rsvp-contact-subrule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(235, 208, 150, 0.72), transparent);
+}
+
+.rsvp-contact-rule i,
+.rsvp-contact-subrule i {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: #ebd096;
+  line-height: 1;
+}
+
+.rsvp-contact-box {
+  background: rgba(52, 8, 18, 0.74);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(235, 208, 150, 0.52);
+  border-radius: 16px;
+  padding: 1.35rem 1.25rem 1.45rem;
+  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(235, 208, 150, 0.14);
+}
+
+.rsvp-contact-heading {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #f4dca5;
+  padding-left: 0.42em;
+}
+
+.rsvp-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rsvp-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.rsvp-contact-name {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #fbf3e6;
+  letter-spacing: 0.02em;
+}
+
+.rsvp-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3dc9f 0%, #dfc07c 100%);
+  color: #3a0914 !important;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.rsvp-contact-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}

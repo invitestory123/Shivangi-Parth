@@ -54,7 +54,7 @@ window.ROSERAIE_CONFIG = {
         "label": "Barat Prasthan · Hotel Ram Pratap Palace"
       },
       {
-        "time": "19 Jan · 1:30 AM",
+        "time": "20 Jan · 1:30 AM",
         "label": "The Sacred Promise · Hotel Lakend, Udaipur"
       },
       {
@@ -160,11 +160,11 @@ window.ROSERAIE_CONFIG = {
             "theme": "light",
             "kicker": "Seven Vows",
             "title": "The Sacred Promise",
-            "date": "19th January · Tuesday Night",
+            "date": "20th January",
             "time": "1:30 AM",
             "venue": "Hotel Lakend, Udaipur",
-            "image": "./assets/images/occasion-wedding-v2.webp?v=3",
-            "video": "./assets/video/occasion-wedding-v2.mp4?v=3",
+            "image": "./assets/images/occasion-wedding-v2.webp?v=4",
+            "video": "./assets/video/occasion-wedding-v2.mp4?v=4",
             "startIso": "2027-01-20T01:30:00+05:30",
             "endIso": "2027-01-20T04:00:00+05:30"
           }
@@ -277,11 +277,23 @@ window.ROSERAIE_CONFIG = {
     "error": "Your reply could not be sent. Please try again.",
     "endpoint": ""
   },
+  "rsvpContact": {
+    "quote": "Your presence at our wedding\nis the greatest gift of all",
+    "heading": "R S V P",
+    "contacts": [
+      {
+        "name": "Vikas Rangras",
+        "phone": "+919376176266",
+        "displayPhone": "+91 93761 76266"
+      }
+    ],
+    "bgImage": "./assets/images/rsvp-bg-v2.webp"
+  },
   "closing": {
     "line": "We will wait for you with love"
   },
   "music": {
-    "src": "./assets/audio/music.mp3?v=2",
+    "src": "./assets/audio/music.mp3?v=3",
     "play": "Play",
     "mute": "Mute",
     "playAria": "Play background music",
