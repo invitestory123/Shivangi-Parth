@@ -278,7 +278,7 @@ window.ROSERAIE_CONFIG = {
     "endpoint": ""
   },
   "rsvpContact": {
-    "quote": "Your presence at our wedding\nis the greatest gift of all",
+    "quote": "Your presence at the wedding\nis the most precious gift we could ask for.",
     "heading": "R S V P",
     "contacts": [
       {
