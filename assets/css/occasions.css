@@ -864,43 +864,54 @@
 .occ-interlude__card {
   width: 100%;
   max-width: 22.5rem;
-  padding: 1.15rem 1.4rem;
+  padding: 1.25rem 1.5rem;
   text-align: center;
   border-radius: 14px;
-  background: linear-gradient(155deg, rgba(56, 8, 19, 0.9) 0%, rgba(84, 16, 32, 0.86) 100%);
-  border: 1px solid rgba(235, 208, 150, 0.45);
-  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(235, 208, 150, 0.12);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(235, 208, 150, 0.16), transparent 68%),
+    linear-gradient(155deg, rgba(56, 8, 19, 0.94) 0%, rgba(84, 16, 32, 0.9) 100%);
+  border: 1px solid rgba(235, 208, 150, 0.65);
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.6),
+    0 0 24px -8px rgba(235, 208, 150, 0.25),
+    inset 0 0 0 1px rgba(235, 208, 150, 0.18);
 }
 
 .occ-interlude__eyebrow {
   font-family: var(--ff-blosta-script), Georgia, serif;
   font-style: italic;
   font-size: 1.1rem;
-  color: #ebd096;
-  margin-bottom: 0.25rem;
+  color: rgba(251, 243, 230, 0.88);
+  margin-bottom: 0.28rem;
 }
 
 .occ-interlude__title {
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.42rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #fbf3e6;
+  padding-left: 0.24em;
+  color: #f3d99d;
+  background: linear-gradient(135deg, #fff2cc 0%, #ebd096 48%, #d2a95c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(235, 208, 150, 0.35));
 }
 
 .occ-interlude__time {
-  margin-top: 0.28rem;
+  margin-top: 0.35rem;
   font-family: var(--ff-cormorant), Georgia, serif;
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #f4dca5;
+  color: #f7e4b6;
 }
 
 .occ-interlude__venue {
   margin-top: 0.15rem;
   font-family: var(--ff-cormorant), Georgia, serif;
   font-size: 0.98rem;
-  color: rgba(251, 243, 230, 0.9);
+  color: rgba(251, 243, 230, 0.92);
 }
