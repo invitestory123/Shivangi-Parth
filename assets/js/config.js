@@ -54,6 +54,10 @@ window.ROSERAIE_CONFIG = {
         "label": "Barat Prasthan · Hotel Ram Pratap Palace"
       },
       {
+        "time": "19 Jan · 8:00 PM",
+        "label": "The Wedding Gala · Hotel Lakend, Udaipur"
+      },
+      {
         "time": "20 Jan · 1:30 AM",
         "label": "The Sacred Promise · Hotel Lakend, Udaipur"
       },
@@ -152,7 +156,13 @@ window.ROSERAIE_CONFIG = {
             "image": "./assets/images/occasion-baraat-v2.webp",
             "video": "./assets/video/occasion-baraat-v2.mp4",
             "startIso": "2027-01-19T19:00:00+05:30",
-            "endIso": "2027-01-19T23:00:00+05:30"
+            "endIso": "2027-01-19T23:00:00+05:30",
+            "followedBy": {
+              "eyebrow": "Followed by",
+              "title": "THE WEDDING GALA",
+              "time": "8:00 PM",
+              "venue": "Hotel Lakend"
+            }
           },
           {
             "id": "sacred-promise",

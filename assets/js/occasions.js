@@ -16,8 +16,10 @@
   function getAllCalendarEvents(cfg) {
     const occ = cfg?.occasions;
     if (!occ?.days?.length) return [];
+    const isReceptionOnly = document.body?.dataset?.inviteMode === 'reception';
+    const days = isReceptionOnly ? occ.days.filter((d) => d.id === 'day-3') : occ.days;
     const list = [];
-    occ.days.forEach((day) => {
+    days.forEach((day) => {
       day.events.forEach((ev) => {
         list.push({
           title: `Parth & Shivangi — ${ev.title}`,
@@ -29,6 +31,15 @@
       });
     });
     return list;
+  }
+
+  function applyReceptionOnlyPruning() {
+    if (document.body?.dataset?.inviteMode !== 'reception') return;
+    document.querySelector('.rs-hero')?.remove();
+    document.querySelector('#rsScratch')?.closest('section')?.remove();
+    document.querySelector('#countdown')?.closest('section')?.remove();
+    document.querySelector('.rs-dua')?.closest('section')?.remove();
+    document.querySelector('img[src*="venue"]')?.closest('section')?.remove();
   }
 
   function removeStockCollage() {
@@ -128,6 +139,9 @@
       .map((line) => `<p class="inv-lineage">${esc(line)}</p>`)
       .join('');
 
+    const isReceptionOnly = document.body?.dataset?.inviteMode === 'reception';
+    const invDates = isReceptionOnly ? '21st January 2027' : (cfg?.date?.full || '18–21 January 2027');
+
     invSec.className = 'inv-section bg-white px-6 py-20 text-center sm:px-8 v3-section v3-entered';
     invSec.innerHTML = `
       <div class="inv-card mx-auto max-w-md text-center">
@@ -150,7 +164,7 @@
             ${brideDetails}
           </div>
         </div>
-        <p class="inv-dates">${esc(cfg?.date?.full || '18–21 January 2027')}</p>
+        <p class="inv-dates">${esc(invDates)}</p>
         ${inv.regards ? `<p class="inv-regards">${esc(inv.regards)}</p>` : ''}
       </div>
     `;
@@ -225,6 +239,20 @@
     });
   }
 
+  function renderInterlude(fb) {
+    if (!fb) return '';
+    return `
+      <div class="occ-interlude">
+        <div class="occ-interlude__card">
+          ${fb.eyebrow ? `<p class="occ-interlude__eyebrow">${esc(fb.eyebrow)}</p>` : ''}
+          <p class="occ-interlude__title">${esc(fb.title)}</p>
+          <p class="occ-interlude__time">${esc(fb.time)}</p>
+          <p class="occ-interlude__venue">${esc(fb.venue)}</p>
+        </div>
+      </div>
+    `;
+  }
+
   function renderCard(ev) {
     const toneClass = ev.tone || 'light';
     return `
@@ -250,6 +278,7 @@
         </article>
         ${ev.note ? `<p class="occ-card__caption-note">${esc(ev.note)}</p>` : ''}
       </div>
+      ${renderInterlude(ev.followedBy)}
     `;
   }
 
@@ -275,6 +304,7 @@
     removeStockCollage();
     removeDressCodeSection(cfg);
     removeRsvpAndClosingSections(cfg);
+    applyReceptionOnlyPruning();
     enhanceInvitationSection(cfg);
     upgradeSaveDateCalendar(cfg);
 
@@ -288,17 +318,23 @@
     section.dataset.occMounted = '1';
     section.className = 'rs-occasions-section v3-section v3-entered';
 
+    const isReceptionOnly = document.body?.dataset?.inviteMode === 'reception';
+    const visibleDays = isReceptionOnly ? occ.days.filter((d) => d.id === 'day-3') : occ.days;
+
     const lookup = new Map();
-    const daysHtml = occ.days
+    const daysHtml = visibleDays
       .map((day, idx) => {
         day.events.forEach((ev) => lookup.set(ev.id, { ev, day }));
+        const hasInterlude = day.events.some((ev) => Boolean(ev.followedBy));
         const gridClass =
           day.events.length === 1
             ? 'occ-grid occ-grid--one'
-            : day.events.length === 2
-              ? 'occ-grid occ-grid--two'
-              : 'occ-grid';
-        const journeyHtml = day.id === 'day-2' && occ.days[idx + 1]?.id === 'day-3' ? renderJourneyCard() : '';
+            : hasInterlude
+              ? 'occ-grid occ-grid--interlude'
+              : day.events.length === 2
+                ? 'occ-grid occ-grid--two'
+                : 'occ-grid';
+        const journeyHtml = day.id === 'day-2' && visibleDays[idx + 1]?.id === 'day-3' ? renderJourneyCard() : '';
         return `
           <div class="occ-day-block">
             <div class="occ-day-bar">

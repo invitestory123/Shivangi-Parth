@@ -835,3 +835,72 @@
   transform: translateY(-1px);
   filter: brightness(1.06);
 }
+
+/* Compact "Followed by · THE WEDDING GALA" interlude between Barat Prasthan & The Sacred Promise */
+.occ-grid--interlude {
+  grid-template-columns: repeat(2, minmax(0, 22.5rem));
+  justify-content: center;
+}
+
+.occ-grid--interlude > .occ-card-wrap:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (max-width: 640px) {
+  .occ-grid--interlude {
+    grid-template-columns: minmax(0, 23rem);
+  }
+}
+
+.occ-interlude {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.35rem 0;
+}
+
+.occ-interlude__card {
+  width: 100%;
+  max-width: 22.5rem;
+  padding: 1.15rem 1.4rem;
+  text-align: center;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(56, 8, 19, 0.9) 0%, rgba(84, 16, 32, 0.86) 100%);
+  border: 1px solid rgba(235, 208, 150, 0.45);
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(235, 208, 150, 0.12);
+}
+
+.occ-interlude__eyebrow {
+  font-family: var(--ff-blosta-script), Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #ebd096;
+  margin-bottom: 0.25rem;
+}
+
+.occ-interlude__title {
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fbf3e6;
+}
+
+.occ-interlude__time {
+  margin-top: 0.28rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #f4dca5;
+}
+
+.occ-interlude__venue {
+  margin-top: 0.15rem;
+  font-family: var(--ff-cormorant), Georgia, serif;
+  font-size: 0.98rem;
+  color: rgba(251, 243, 230, 0.9);
+}
